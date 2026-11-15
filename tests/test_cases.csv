@@ -1,0 +1,5 @@
+scenario,expected_behavior
+normal_glide,At least one feasible runway
+low_altitude,Altitude constraints can reject candidates
+severe_headwind,Headwind reduces progress toward eastbound runway
+multiple_hazards,Multiple constraints evaluated together

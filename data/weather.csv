@@ -1,0 +1,3 @@
+scenario,wind_speed_mps,wind_from_deg
+normal_glide,0,0
+severe_headwind,40,90

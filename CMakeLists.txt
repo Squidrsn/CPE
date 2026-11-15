@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.12)
+project(AeroGlide LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+file(GLOB ENGINE_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
+add_executable(aeroglide ${ENGINE_SOURCES})
+target_include_directories(aeroglide PRIVATE include)
+enable_testing()
+add_test(NAME normal COMMAND aeroglide ${CMAKE_SOURCE_DIR} scenarios/normal_glide.csv)
+add_test(NAME low_altitude COMMAND aeroglide ${CMAKE_SOURCE_DIR} scenarios/low_altitude.csv)
+add_test(NAME multiple_hazards COMMAND aeroglide ${CMAKE_SOURCE_DIR} scenarios/multiple_hazards.csv)
+add_executable(aeroglide_tests tests/test_runner.cpp
+ src/AircraftModel.cpp src/EnvironmentModel.cpp src/GlideCalculator.cpp
+ src/TrajectorySimulator.cpp src/LandingEvaluator.cpp src/AirportSelector.cpp)
+target_include_directories(aeroglide_tests PRIVATE include)
+add_test(NAME numerical_assertions COMMAND aeroglide_tests)
